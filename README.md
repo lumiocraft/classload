@@ -11,6 +11,16 @@ classload run examples/local.yaml      # terminal 2: 20 virtual users for 5 seco
 
 Output shows latency twice: **response** (measured from when the request was due to start, which counts queueing) and **service** (send to last byte). They differ when the target falls behind. See [reference](docs/reference.md#latency).
 
+## Live dashboard
+
+`classload serve` opens a local panel that shows a run while it happens: requests per second, latency percentiles, error rate, active VUs, throughput, the response mix and each threshold's verdict. Start and stop from the panel, or start from the CLI and watch.
+
+![The live dashboard during a run](docs/img/dashboard-live-1440.png)
+
+It is the same single binary, with no Node and no cloud, and it stacks into one column on a narrow screen:
+
+<img src="docs/img/dashboard-live-390.png" width="300" alt="The dashboard at phone width">
+
 ## Safety first
 
 classload only sends traffic to `localhost` unless you say otherwise, and saying otherwise takes three separate confirmations: `safety.i_own_this: true` and `safety.host` in the test file, `--yes <host:port>` on the command line, and `--allow <host>`. Hard caps (1000 VUs, 1000 iterations/s, 2000 requests/s, 1 hour) lift only with an explicit flag. There is no default config for any real site. Test only systems you own or have written permission to test.
