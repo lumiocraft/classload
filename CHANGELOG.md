@@ -1,8 +1,8 @@
 # Changelog
 
-Draft. No release has been cut; version strings are development builds. Nothing here is tagged or published.
+## 0.1.0-dev (published as a pre-release)
 
-## 0.1.0-dev (unreleased)
+The first published build. Tag `v0.1.0-dev` is marked as a pre-release and carries `classload-windows-amd64.exe` and `classload-linux-amd64`, with `SHA256SUMS` next to them. Everything below is in that build; only test, README and message wording fixes have landed since. Version strings still say `dev`.
 
 ### Added
 - Engine: closed, open and staged workloads (`stages`, `profile`), `iterations`, `per_vu`, `start_after`, scenario `weight`, `pacing`, `graceful_stop`, `env`, `warmup`, dropped-iteration reporting, `vu_pool`.
@@ -40,3 +40,4 @@ Draft. No release has been cut; version strings are development builds. Nothing 
 ### Known gaps
 - `init`, reports written by `run`.
 - Parity ledger rows are not all updated.
+- Prebuilt binaries only for linux-amd64 and windows-amd64. More targets (linux-arm64, darwin-amd64, darwin-arm64, windows-arm64) are for the next release; the pre-release was cut from an earlier tag and is not rebuilt.
