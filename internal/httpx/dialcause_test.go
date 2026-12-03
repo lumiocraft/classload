@@ -58,7 +58,14 @@ func TestDialCauseNamesUnresolvableHost(t *testing.T) {
 func TestTimeoutCauseIsPlain(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Nanosecond)
 	defer cancel()
-	time.Sleep(time.Millisecond)
+	// Wait for the deadline instead of sleeping a fixed 1ms: Windows timer
+	// granularity can leave a 1ns deadline unexpired after a 1ms sleep, which
+	// handed classify a nil error.
+	select {
+	case <-ctx.Done():
+	case <-time.After(5 * time.Second):
+		t.Fatal("the deadline context never expired")
+	}
 	kind, msg := classify(ctx.Err())
 	if kind != metrics.ErrTimeout || !strings.Contains(msg, "no response within request_timeout") {
 		t.Fatalf("%v %q", kind, msg)
