@@ -66,3 +66,5 @@ Every command and output in these docs was run against the built-in mock. Docs l
 ## What it will not do
 
 Managed multi-region cloud load zones, SAP/Citrix/RDP/Oracle protocols, real-browser load at scale, millions of managed VUs, vendor support. If you need those, use a paid product.
+
+Made by Lumiocraft - https://github.com/lumiocraft
