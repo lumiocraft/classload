@@ -216,7 +216,13 @@ func TestServeTestPathStaysInsideCwd(t *testing.T) {
 	if _, err := serveTestPath("ok.yaml"); err != nil {
 		t.Fatal(err)
 	}
-	for _, bad := range []string{"/etc/passwd", "../x.yaml", "/etc/hosts.yaml", "notes.txt"} {
+	// An absolute path outside the working directory must be refused on every
+	// OS; "/etc/hosts.yaml" only exercises that on Unix.
+	outside := filepath.Join(t.TempDir(), "outside.yaml")
+	if err := os.WriteFile(outside, []byte("name: x\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []string{"/etc/passwd", outside, "../x.yaml", "notes.txt"} {
 		if _, err := serveTestPath(bad); err == nil {
 			t.Errorf("%q must be refused", bad)
 		}

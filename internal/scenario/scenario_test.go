@@ -452,9 +452,15 @@ func TestFeederRepeatableAndConcurrent(t *testing.T) {
 
 func TestFeederErrors(t *testing.T) {
 	dir := writeFiles(t, map[string]string{"ragged.csv": "a,b\n1\n", "dup.csv": "a,a\n1,2\n", "empty.csv": "a,b\n", "bad.json": `{"a":1}`, "hole.json": `[{"a":1},{"b":2}]`, "badname.csv": "a b,c\n1,2\n"})
+	// "/etc/passwd" is only absolute on Unix; use a real absolute path so the
+	// refusal is exercised on every OS.
+	abs := filepath.Join(t.TempDir(), "abs.csv")
+	if err := os.WriteFile(abs, []byte("a\n1\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	for _, tc := range []struct{ file, frag string }{
 		{"ragged.csv", "wrong number of fields"}, {"dup.csv", "twice"}, {"empty.csv", "no data rows"}, {"bad.json", "array of objects"},
-		{"hole.json", "same keys"}, {"badname.csv", "must be letters"}, {"missing.csv", "file not found"}, {"../escape.csv", "outside"}, {"/etc/passwd", "relative"},
+		{"hole.json", "same keys"}, {"badname.csv", "must be letters"}, {"missing.csv", "file not found"}, {"../escape.csv", "outside"}, {abs, "relative"},
 	} {
 		_, err := LoadFeeders(&spec.Test{Feeders: []spec.Feeder{{Name: "f", File: tc.file}}}, dir, 1)
 		if err == nil || !strings.Contains(err.Error(), tc.frag) {

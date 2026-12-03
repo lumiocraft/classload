@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -142,8 +143,12 @@ func TestWorkerGen(t *testing.T) {
 			t.Errorf("%s: %v", n, err)
 		}
 	}
-	if st, _ := os.Stat(filepath.Join(dir, "token")); st.Mode().Perm() != 0o600 {
-		t.Errorf("token mode %v", st.Mode())
+	// Windows has no POSIX permission bits: os.Chmod only sets the read-only
+	// attribute there, so a 0600 check cannot pass.
+	if runtime.GOOS != "windows" {
+		if st, _ := os.Stat(filepath.Join(dir, "token")); st.Mode().Perm() != 0o600 {
+			t.Errorf("token mode %v", st.Mode())
+		}
 	}
 	b, _ := os.ReadFile(filepath.Join(dir, "token"))
 	if strings.Contains(out.String(), strings.TrimSpace(string(b))) {
