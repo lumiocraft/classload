@@ -7,6 +7,29 @@ classload mock                         # terminal 1: a local target, nothing lea
 classload run examples/local.yaml      # terminal 2: 20 virtual users for 5 seconds
 ```
 
+## Start here on Windows
+
+You downloaded `classload-windows-amd64.exe`. It is one portable file: no installer, no setup, no folder of extras. Put it wherever you like.
+
+1. Open the folder that holds the file in File Explorer.
+2. Click the address bar at the top, type `powershell` and press Enter. A terminal opens in that folder.
+3. Run:
+
+   ```powershell
+   .\classload-windows-amd64.exe serve
+   ```
+
+4. It prints the address it is listening on (`127.0.0.1` and a port). Open that address in your browser: that is the live dashboard, and you can start and stop a run from it.
+
+To watch a test run without setting anything up, open a second terminal the same way and run `mock` in one window and `run examples\local.yaml` in the other:
+
+```powershell
+.\classload-windows-amd64.exe mock
+.\classload-windows-amd64.exe run examples\local.yaml
+```
+
+`classload --help` lists every command. Double-clicking the file used to flash a window and vanish; it now prints what the program is and the commands above, and waits for Enter before closing. It is a command-line tool, so it always needs a command to do anything.
+
 ![A passing run](docs/img/qs-run.png)
 
 Output shows latency twice: **response** (measured from when the request was due to start, which counts queueing) and **service** (send to last byte). They differ when the target falls behind. See [reference](docs/reference.md#latency).

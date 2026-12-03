@@ -33,7 +33,10 @@ Only test systems you own or have written permission to test.
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprint(os.Stderr, usage)
+		// Started with no arguments, usually a double-click on the .exe. Say what
+		// this is and how to get in, and keep the window open on a console.
+		printWelcome(os.Stdout)
+		pauseIfConsole(os.Stdin)
 		os.Exit(2)
 	}
 	switch os.Args[1] {
