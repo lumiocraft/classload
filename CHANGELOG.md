@@ -7,9 +7,6 @@ The first stable release. Six downloads: `classload-windows-amd64.exe`, `classlo
 Everything below is in that build; only test, README and message wording fixes landed between the dev build and this one.
 
 ### Added
-The first published build. Tag `v0.1.0-dev` is marked as a pre-release and carries `classload-windows-amd64.exe` and `classload-linux-amd64`, with `SHA256SUMS` next to them. Everything below is in that build; only test, README and message wording fixes have landed since. Version strings still say `dev`.
-
-### Added
 - Engine: closed, open and staged workloads (`stages`, `profile`), `iterations`, `per_vu`, `start_after`, scenario `weight`, `pacing`, `graceful_stop`, `env`, `warmup`, dropped-iteration reporting, `vu_pool`.
 - Steps: HTTP (form, multipart, `body_file`), WebSocket, `extract` (json path, regex, header, cookie, `default`, `required`), checks, `group` transactions, custom metrics with `record`, `include`, `setup` and `teardown`, think-time kinds.
 - Feeders (CSV, JSON; queue, circular, random).
