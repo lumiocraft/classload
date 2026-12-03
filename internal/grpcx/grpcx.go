@@ -8,6 +8,7 @@ import (
 	"context"
 	"crypto/tls"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -204,9 +205,20 @@ func reflectAll(ctx context.Context, c *grpc.ClientConn) ([]*descriptorpb.FileDe
 		return protos, nil
 	}
 	if st, ok := status.FromError(err); !ok || st.Code() != codes.Unimplemented {
-		return nil, err // a real failure, do not mask it with the fallback
+		return nil, nameReflFailure(err) // a real failure, do not mask it with the fallback
 	}
-	return askReflection(reflIOV1alpha(ctx, c))
+	protos, err = askReflection(reflIOV1alpha(ctx, c))
+	return protos, nameReflFailure(err)
+}
+
+// nameReflFailure says what a bare EOF means. A server without reflection can
+// close the stream instead of answering Unimplemented, and "EOF" on its own
+// tells the user nothing about why the call could not be made.
+func nameReflFailure(err error) error {
+	if err != nil && errors.Is(err, io.EOF) {
+		return fmt.Errorf("server reflection is not available: the reflection stream closed (%w); classload resolves a gRPC method through reflection, so the server has to expose it", err)
+	}
+	return err
 }
 
 func reflIOV1(ctx context.Context, c *grpc.ClientConn) reflIO {
