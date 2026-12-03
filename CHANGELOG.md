@@ -1,7 +1,12 @@
 # Changelog
 
-## 0.1.0-dev (published as a pre-release)
+## 0.1.0
 
+The first stable release. Six downloads: `classload-windows-amd64.exe`, `classload-windows-arm64.exe`, `classload-linux-amd64`, `classload-linux-arm64`, `classload-darwin-amd64`, `classload-darwin-arm64`, with `SHA256SUMS.txt` covering all six. The earlier `v0.1.0-dev` pre-release carried only two of them and is superseded.
+
+Everything below is in that build; only test, README and message wording fixes landed between the dev build and this one.
+
+### Added
 The first published build. Tag `v0.1.0-dev` is marked as a pre-release and carries `classload-windows-amd64.exe` and `classload-linux-amd64`, with `SHA256SUMS` next to them. Everything below is in that build; only test, README and message wording fixes have landed since. Version strings still say `dev`.
 
 ### Added
