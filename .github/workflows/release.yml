@@ -16,18 +16,14 @@ jobs:
       - run: go test ./... -count=1
       - name: Build the downloads
         run: |
-          V="${GITHUB_REF_NAME#v}"
           mkdir -p dist
           for t in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
             os="${t%/*}"; arch="${t#*/}"; ext=""; [ "$os" = windows ] && ext=".exe"
-            d="dist/classload-$V-$os-$arch"; mkdir -p "$d"
-            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$d/classload$ext" ./cmd/classload
-            cp README.md LICENSE "$d"
-            (cd "$d" && zip -q "../classload-$V-$os-$arch.zip" *)
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "dist/classload-$os-$arch$ext" ./cmd/classload
           done
-          (cd dist && sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/*.zip
+            dist/classload-*
             dist/SHA256SUMS.txt
