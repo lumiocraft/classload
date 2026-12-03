@@ -8,7 +8,7 @@ import (
 	"github.com/lumiocraft/classload/internal/ci"
 )
 
-var version = "0.1.0-dev"
+var version = "0.1.0"
 
 const usage = `classload - load and stress testing for systems you own
 
